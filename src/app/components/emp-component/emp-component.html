@@ -1,0 +1,52 @@
+<h1>Employee Management System</h1>
+
+<h2>Add Employee</h2>
+<form [formGroup]="employeeForm" (ngSubmit)="addEmployee()">
+  <input type="text" placeholder="Enter Name" formControlName="name" />
+
+  <input type="text" placeholder="Enter email" formControlName="email" />
+
+  <input type="text" placeholder="Enter department" formControlName="department" />
+
+  <input type="salary" placeholder="Enter salary" formControlName="salary" />
+
+  <button type="submit">{{isEditMode ? 'Update Employee' :'Add Employee'}}</button>
+</form>
+<h2>Employee List</h2>
+
+<table border="1" cellPadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Salary</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (emp of employeeList(); track emp.id) {
+      <tr>
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>
+             <button (click)="editEmployee(emp)">Edit</button>
+             <button
+            (click)="deleteEmployee(emp.id)">
+            Delete</button></td>
+           
+      </tr>
+    }
+  </tbody>
+</table>
+
+@for(emp of employeeList();track emp.id){
+
+    <app-employee-card 
+    [employee]="emp"
+    (delete)="deleteEmployee($event)"></app-employee-card>
+}
